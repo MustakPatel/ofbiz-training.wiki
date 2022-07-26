@@ -1,1 +1,1 @@
-[View Party Data Manager](https://github.com/MustakPatel/ofbiz-training/wiki/Party-Data-Prepare)
+[View Party Data Model](https://github.com/MustakPatel/ofbiz-training/wiki/Party-Data-Prepare)
