@@ -63,13 +63,13 @@ INSERT INTO PERSON (PARTY_ID, SALUTATION, FIRST_NAME, LAST_NAME, GENDER, OCCUPAT
 ```SQL
 INSERT INTO CONTACT_MECH (CONTACT_MECH_ID, CONTACT_MECH_TYPE_ID, INFO_STRING) VALUES ("1001", "EMAIL_ADDRESS", "mustakpatel278@gmail.com")
 ```
-### SQL to insert Phone Number into Contact Mech entity : 
+### SQL to insert Phone Number into Contact Mech and Telecom Number entities : 
 ```SQL
 INSERT INTO CONTACT_MECH (CONTACT_MECH_ID, CONTACT_MECH_TYPE_ID) VALUES ("1002", "TELECOM_NUMBER")
 
 INSERT INTO TELECOM_NUMBER (CONTACT_MECH_ID, COUNTRY_CODE, CONTACT_NUMBER) VALUES ("1002", "+91", "9111460152")
 ```
-### SQL to insert Address into Contact Mech entity  
+### SQL to insert Address into Contact Mech, Postal Address entities, Party Contact Mech Purpose, and Party Contact Mech : 
 ```SQL
 INSERT INTO CONTACT_MECH (CONTACT_MECH_ID, CONTACT_MECH_TYPE_ID) VALUES ("1003", "POSTAL_ADDRESS")
 
