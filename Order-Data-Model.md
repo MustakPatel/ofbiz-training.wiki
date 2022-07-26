@@ -1,42 +1,25 @@
 ```JSON
 {
-  "orderId": "50220501439",
-  "customerName": "Mustak Patel",
-  "contactNo": "7999879035",
-  "gender": "M",
-  "email": "mustakpatel278@gmail.com",
-  "orderDate": "2020/23/02",
-  "orderTotal": "1200.0",
-  "address": [
-    {
-      "name": "Hotwax Systems",
-      "buildingNo": "80",
-      "line1": "Scheme Number 78",
-      "line2": "Part II, Vijay Nagar",
-      "city": "Indore",
-      "state": "Madhya Pradesh",
-      "country": "India",
-      "postalCode": "452010",
-      "addressType": "Office"
-    }
-  ],
-  "orderItems": [
-    {
-      "itemSeqId": "0001",
-      "productId": "GZ-100",
-      "itemTotal": "300"
-    },
-    {
-      "itemSeqId": "0002",
-      "productId": "GZ-101",
-      "itemTotal": "300"
-    },
-    {
-      "itemSeqId": "0003",
-      "productId": "GZ-1002",
-      "itemTotal": "300"
-    },
-
-  ]
+  "customerOrderId" : "79934298790",
+  "orderDate" : "20100329",
+  "shipmentMethod" : "PREPAID",
+  "requestedShipDate" : "20100405",
+  "requestedDeliveryDate" : "20100407",
+  "notes" : [ "ATT- BILL BIBS", "- SPECIAL SHIPPING INSTRUCTIONS FOLLOW -", "BUYER P.O. 33388", "ATT- RUN LOADS 4-3-03 #33388", "28-CARROTS 200-1 5-SHIPPERS WAY" ],
+  "billToId" : "BILL-TO DUNS",
+  "shipToId" : "SHIP-TO DUNS",
+  "items" : [ {
+    "productId" : "PM001",
+    "quantity" : 3,
+    "unitPrice" : 120.0
+  }, {
+    "productId" : "PM002",
+    "quantity" : 8,
+    "unitPrice" : 1.0
+  }, {
+    "productId" : "PM002",
+    "quantity" : 9,
+    "unitPrice" : 19.0
+  } ]
 }
 ```
