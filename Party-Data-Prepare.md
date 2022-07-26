@@ -1,0 +1,105 @@
+```JSON
+
+{
+  "employees": {
+    "employee": [
+      {
+        "partyID": "01786",
+        "partyType": "PERSON",
+        "partystatus": "PARTY_ENABLED",
+        "role": "Employee"
+      },
+      {
+        "Title": "Mr",
+        "Firstname": "Mustak",
+        "LastName": "Patel",
+        "nickname": "Faiz",
+        "gender": "Male",
+        "Birthdate": "25-01-1999"
+      },
+      {
+        "Email_Address": "mutakpatel278@gmail.com",
+        "Purposes": "PRIMARY E-MAIL ADDRESS"
+      },
+      {
+        "POSTAL_ADDRESS": "vikash nagar 23D",
+        "To Name": "Mustak",
+        "Address Line": "Dewas",
+        "City": "Dewas",
+        "State": "MP",
+        "Postal Code": "455001",
+        "Country": "india"
+      },
+      {
+        "PHONE_MOBILE": "9111460152",
+        "Purposes": "main phone number"
+      },
+      {
+        "PHONE_HOME": "7999879035",
+        "Contact Purpose": "Main phone number"
+      },
+      {
+        "GERNRAL_LOCATION": "Village pitawla Dist. Dewas MP"
+      },
+      {
+        "User Login Id": "mustakpatel",
+        "Password": "fz1M7Pdk"
+      }
+    ]
+  }
+}
+```
+# SQL-QUERIES
+
+### SQL for the party with person type: 
+```SQL
+INSERT INTO PARTY (PARTY_ID, PARTY_TYPE_ID, STATUS_ID) VALUES ("01786", "PERSON", "PARTY_ENABLED")
+```
+### SQL to insert values into person entity :
+```SQL
+INSERT INTO PERSON (PARTY_ID, SALUTATION, FIRST_NAME, LAST_NAME, GENDER, OCCUPATION) VALUES ("01786", "MR", "Mustak", "Patel", "M", "Software Engineer")
+```
+### SQL to insert e-mail into Contact Mech entity :
+```SQL
+INSERT INTO CONTACT_MECH (CONTACT_MECH_ID, CONTACT_MECH_TYPE_ID, INFO_STRING) VALUES ("1001", "EMAIL_ADDRESS", "mustakpatel278@gmail.com")
+```
+### SQL to insert Phone Number into Contact Mech and Telecom Number entities : 
+```SQL
+INSERT INTO CONTACT_MECH (CONTACT_MECH_ID, CONTACT_MECH_TYPE_ID) VALUES ("1002", "TELECOM_NUMBER")
+
+INSERT INTO TELECOM_NUMBER (CONTACT_MECH_ID, COUNTRY_CODE, CONTACT_NUMBER) VALUES ("1002", "+91", "9111460152")
+```
+### SQL to insert Address into Contact Mech, Postal Address entities, Party Contact Mech Purpose, and Party Contact Mech entities: 
+```SQL
+INSERT INTO CONTACT_MECH (CONTACT_MECH_ID, CONTACT_MECH_TYPE_ID) VALUES ("1003", "POSTAL_ADDRESS")
+
+INSERT INTO CONTACT_MECH (CONTACT_MECH_ID, CONTACT_MECH_TYPE_ID) VALUES ("1004", "POSTAL_ADDRESS")
+
+INSERT INTO POSTAL_ADDRESS (CONTACT_MECH_ID, TO_NAME, ADDRESS1, ADDRESS2, CITY, POSTAL_CODE, COUNTRY_GEO_ID, STATE_PROVINCE_GEO_ID) VALUES ("1003", "Mustak Patel (Faiz)", "Khatamba Bhopal ROAD", "Village Pitawla POST Rajoda", "Dewas", "455001", "IND", "MP")
+
+INSERT INTO POSTAL_ADDRESS (CONTACT_MECH_ID, TO_NAME, ADDRESS1, ADDRESS2, CITY, POSTAL_CODE, COUNTRY_GEO_ID, STATE_PROVINCE_GEO_ID) VALUES ("100104", "HOTWAX SYSTEMS", "80 SCHEME NUMBER 78", "PART II, VIJAY NAGARR", "INDORE", "452010", "IND", "MP")
+
+INSERT INTO PARTY_CONTACT_MECH (PARTY_ID, CONTACT_MECH_ID, FROM_DATE) VALUES ("01786", "1001", "2022-04-01 08:17:41.000")
+
+INSERT INTO PARTY_CONTACT_MECH (PARTY_ID, CONTACT_MECH_ID, FROM_DATE) VALUES ("01786", "1002", "2022-04-01 08:17:41.000")
+
+INSERT INTO PARTY_CONTACT_MECH (PARTY_ID, CONTACT_MECH_ID, FROM_DATE) VALUES ("01786", "1003", "2022-04-01 08:17:41.000")
+
+INSERT INTO PARTY_CONTACT_MECH (PARTY_ID, CONTACT_MECH_ID, FROM_DATE) VALUES ("01786", "1004", "2022-04-01 08:17:41.000")
+
+INSERT INTO PARTY_CONTACT_MECH_PURPOSE (PARTY_ID, CONTACT_MECH_ID, CONTACT_MECH_PURPOSE_TYPE_ID, FROM_DATE) VALUES ("10001786, "1001", "PRIMARY_EMAIL", "2022-04-01 08:17:41.000")
+
+INSERT INTO PARTY_CONTACT_MECH_PURPOSE (PARTY_ID, CONTACT_MECH_ID, CONTACT_MECH_PURPOSE_TYPE_ID, FROM_DATE) VALUES ("01786", "1002", "PHONE_MOBILE", "2022-04-01 08:17:41.000")
+
+INSERT INTO PARTY_CONTACT_MECH_PURPOSE (PARTY_ID, CONTACT_MECH_ID, CONTACT_MECH_PURPOSE_TYPE_ID, FROM_DATE) VALUES ("01786", "1003", "SHIPPING_LOCATION", "2022-04-01 08:17:41.000")
+
+INSERT INTO PARTY_CONTACT_MECH_PURPOSE (PARTY_ID, CONTACT_MECH_ID, CONTACT_MECH_PURPOSE_TYPE_ID, FROM_DATE) VALUES ("01786", "1004", "ALT_SHIP_LOCATION", "2022-04-01 08:17:41.000")
+```
+### Hotwax Systems : 
+```SQL
+INSERT INTO PARTY (PARTY_ID, PARTY_TYPE_ID, STATUS_ID) VALUES ("01786", "PARTY_GROUP", "PARTY_ENABLED")
+
+INSERT INTO PARTY_CONTACT_MECH (PARTY_ID, CONTACT_MECH_ID, FROM_DATE) VALUES ("01786", "1004", "2022-04-01 08:17:41.000")
+
+INSERT INTO PARTY_CONTACT_MECH_PURPOSE (PARTY_ID, CONTACT_MECH_ID, CONTACT_MECH_PURPOSE_TYPE_ID, FROM_DATE) VALUES ("01786", "1004", "GENERAL_LOCATION", "2022-04-01 08:17:41.000")
+```
