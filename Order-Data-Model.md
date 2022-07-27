@@ -66,7 +66,7 @@
     "productId":"BASIC_TEE_BLUE_L",
     "prodCatelogId":"MSCatalog",
     "quantity":"5000.000",
-    "selectedAmount":"00.000000,
+    "selectedAmount":"00.000000",
     "unitPrice":"5000.000",
     "itemDescription":"Shirt",
     "statusId":"ITEM_CREATED",
