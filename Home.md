@@ -1,2 +1,8 @@
-_As a developer, it is very important to know the foundation level of an application. It has been 3 months to me working as a Java Developer at Hotwax Systems and  I have been working on apache ofbiz for more than 3 months. it is a big framework with a large number of entities. recently I learned how to create a new party and store all the related information about that party. like party information, person-related information, contact information in different scenarios, and many more. here is the link to prepare the Party data model._
-[View Party Data Model](https://github.com/MustakPatel/ofbiz-training/wiki/Party-Data-Model)
+1. As a developer, it is very important to know the foundation level of an application.   
+It has been 3 months to me working as a Java Developer at Hotwax Systems and  I have been working on apache ofbiz for more than 3 months.  
+it is a big framework with a large number of entities. recently I learned how to create a new party and store all the related information about that party. like party information, person-related information, contact information in different scenarios, and many more. here is the link to prepare the Party data model.  
+[Create Party](https://github.com/MustakPatel/ofbiz-training/wiki/Party-Data-Model)  
+
+2. we have seen how we can create new parties and contact information in different scenarios. now it's time to see how we can create an order. 
+here is the link to prepare the Order data model.   
+[Create Order](https://github.com/MustakPatel/ofbiz-training/wiki/Order-Data-Model)
