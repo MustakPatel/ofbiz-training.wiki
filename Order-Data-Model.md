@@ -1,3 +1,10 @@
+Improving the order fulfillment process begins with having a strategy that is designed for your specific business needs. How many orders is your company shipping out each month? Careful tracking of how many orders you’ve been receiving in the past can help you better know how to manage future inventory needs.  
+  
+Are you featuring multiple products or just one or two? If there are dozens of products, you’ll want to consider a detailed inventory classification system to know about the management process. Improving the fulfillment process starts with analyzing your specific business from start to finish. There are, however, several general steps almost any company should know about so they can take to improve management of the processes in order fulfillment.  
+
+Here we are gonna create an order with some items and see how we can manage all the details in an organized way.  
+
+First of all, we are creating JSON data for our own understanding. and then we will perform some queries on these tables. 
 ## sample in one JSON 
 ```JSON
 {
@@ -149,4 +156,37 @@
     "partyId":"DEMO",
     "roleTypeId":"PLACING_CUSTOMER"
 }]
+```
+#SQL-Queries
+### SQL for inserting data into orderHeader entity :
+```SQL
+INSERT INTO ORDER_HEADER(orderId,orderTypeId,salesChannelEnumId,orderDate,priority,entryDate,statusId,currencyUom,originFacilityId,productStoreId,grandTotal) VALUES ('WSCO1','SALES_ORDER','WEB_SALES_CHANNEL','2021-7-20 09:00:00',0,'2021-7-20 09:00:00','ORDER_APPROVED','USD','WebStoreWarehouse',9000,10000.00);
+```
+### SQL for inserting data into orderItem entity :
+```SQL
+INSERT INTO ORDER_ITEM(orderId,orderTypeId,salesChannelEnumId,orderDate,priority,entryDate,statusId,currencyUom,originFacilityId,productStoreId) VALUES ('WSCO1','00001','PRODUCT_ORDER_ITEM','BASIC_TEE_BLUE_L',MSCatalog,'5000.000','00.000000','5000.000','Shirt',ITEM_CREATED);
+INSERT INTO ORDER_ITEM(orderId,orderTypeId,salesChannelEnumId,orderDate,priority,entryDate,statusId,currencyUom,originFacilityId,productStoreId) VALUES ('WSCO1','00002','PRODUCT_ORDER_ITEM','BASIC_TEE_RED_XL',MSCatalog,'5000.000','00.000000','5000.000',Shirt,ITEM_CREATED);
+```
+### SQL for inserting data into orderItemShipGroup entity : 
+```SQL
+INSERT INTO ORDER_ITEM_SHIP_GROUP(orderId,shipGroupSeqId,shipmentMethodTypeId,carrierRoleTypeId,facilityId,contactMechId) VALUES ('WSCO1',00002,'STANDARD','CARRIER','WebStoreWarehouse',10041);
+
+```
+### SQL for inserting data into orderItemShipGroupAssoc entity : 
+```SQL
+INSERT INTO ORDER_ITEM_SHIP_GROUP_ASSOC(orderId,orderItemSeqId,shipGroupSeqId,quantity) VALUES ('WSCO1',00001,00002,5000.000);
+INSERT INTO ORDER_ITEM_SHIP_GROUP_ASSOC(orderId,orderItemSeqId,shipGroupSeqId,quantity) VALUES ('WSCO1',00002,00002,5000.000);
+```
+### SQL for inserting data into orderContactMech entity : 
+```SQL
+INSERT INTO ORDER_ITEM_SHIP_GROUP_ASSOC(orderId,orderItemSeqId,shipGroupSeqId,quantity) VALUES ('WSCO1',00001,00002,5000.000);
+INSERT INTO ORDER_ITEM_SHIP_GROUP_ASSOC(orderId,orderItemSeqId,shipGroupSeqId,quantity) VALUES ('WSCO1',00002,00002,5000.000);
+```
+### SQL for inserting data into orderRole entity : 
+```SQL
+INSERT INTO ORDER_ROLE(orderId,partyId,roleTypeId) VALUES ('WSCO1','Company','BILL_FROM_VENDOR');
+INSERT INTO ORDER_ROLE(orderId,partyId,roleTypeId) VALUES ('WSCO1','DEMO','BILL_TO_CUSTOMER');
+INSERT INTO ORDER_ROLE(orderId,partyId,roleTypeId) VALUES ('WSCO1','DEMO','SHIP_TO_CUSTOMER');
+INSERT INTO ORDER_ROLE(orderId,partyId,roleTypeId) VALUES ('WSCO1','DEMO','END_USER_CUSTOMER');
+INSERT INTO ORDER_ROLE(orderId,partyId,roleTypeId) VALUES ('WSCO1','DEMO','PLACING_CUSTOMER');
 ```
