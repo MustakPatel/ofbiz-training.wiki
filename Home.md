@@ -14,8 +14,8 @@ it is a big framework with a large number of entities. recently I learned how to
 here is the link to prepare the Order data model.   
 [Create Order](https://github.com/MustakPatel/ofbiz-training/wiki/Create-a-Sales-Order-Data)  
 > _There are some Entities where we have stored data to create new Order :_  
->> [Order Header]([Order Header](https://github.com/MustakPatel/ofbiz-training/wiki/Create-a-Sales-Order-Data#order-header)  
-[OrderItem]([OrderItem](https://github.com/MustakPatel/ofbiz-training/wiki/Create-a-Sales-Order-Data#orderitem)  
+>>[Order Header](https://github.com/MustakPatel/ofbiz-training/wiki/Create-a-Sales-Order-Data#order-header)  
+[OrderItem](https://github.com/MustakPatel/ofbiz-training/wiki/Create-a-Sales-Order-Data#orderitem)  
 [OrderItemShipGroup](https://github.com/MustakPatel/ofbiz-training/wiki/Order-Data-Model#orderitemshipgroup)  
 [OrderItemShipGroupAssoc](https://github.com/MustakPatel/ofbiz-training/wiki/Order-Data-Model#orderitemshipgroupassoc)  
 [OrderContactMech](https://github.com/MustakPatel/ofbiz-training/wiki/Order-Data-Model#ordercontactmech)  
