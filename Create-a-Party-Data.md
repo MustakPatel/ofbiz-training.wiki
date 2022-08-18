@@ -247,3 +247,133 @@ INSERT INTO PARTY_CONTACT_MECH (PARTY_ID, CONTACT_MECH_ID, FROM_DATE) VALUES ("0
 
 INSERT INTO PARTY_CONTACT_MECH_PURPOSE (PARTY_ID, CONTACT_MECH_ID, CONTACT_MECH_PURPOSE_TYPE_ID, FROM_DATE) VALUES ("01786", "1004", "GENERAL_LOCATION", "2022-04-01 08:17:41.000")
 ```
+### by using ofbiz framework
+Create SystemProperty data to download the directory (We will fetch JSON file from this location)  
+```XML
+    <SystemProperty systemResourceId="TEMP_CONFIG" systemPropertyId="json.download.dir"  systemPropertyValue="runtime/ftp/sisu/json/download/"/>
+```  
+## Create a service to process JSON files : 
+### Service Definition :
+```XML  
+    <service name="processJsonFiles" engine="java"
+             location="co.hotwax.training.JSONServices" invoke="processSisuJsonFiles" auth="true" semaphore="wait">
+        <description>Process Json Files</description>
+    </service>  
+```  
+### Service Implementation : 
+```JAVA  
+    public static Map<String, Object> processJsonFiles(DispatchContext dctx, Map<String, Object> context) {
+        Delegator delegator = dctx.getDelegator();
+        LocalDispatcher dispatcher = dctx.getDispatcher();
+        GenericValue userLogin = (GenericValue) context.get("userLogin");
+
+        try {
+            Properties configs = EntityUtilProperties.getProperties(delegator, TEMP_CONFIG);
+            String downloadDir =  configs.getProperty("json.download.dir");
+            File directory = new File(downloadDir);
+            if(!directory.exists()) {
+                directory.mkdirs();
+            }
+
+            File[] fileList = directory.listFiles();
+            for (File file : fileList) {
+                byte[] messageIn = StreamUtils.readStream(new FileInputStream(file.getAbsolutePath()));
+                String fileContent = new String(messageIn);
+
+                Map<String, Object> createPartyDataCtx = new HashMap<>();
+                createPartyDataCtx.put("jsonData", fileContent);
+                createPartyDataCtx.put("userLogin", userLogin);
+                Map<String, Object> createPartyDataResult = dispatcher.runSync("createPartyData", createPartyDataCtx, 300, true);
+                if (ServiceUtil.isError(createPartyDataResult)) {
+                    Debug.logError("Problem occurred while executing service createPartyData " + ServiceUtil.getErrorMessage(createPartyDataResult), MODULE);
+                }
+
+                Map<String, Object> createOrderDataCtx = new HashMap<>();
+                createOrderDataCtx.put("jsonData", fileContent);
+                createOrderDataCtx.put("userLogin", userLogin);
+                Map<String, Object> createOrderDataResult = dispatcher.runSync("createOrderData", createOrderDataCtx, 300, true);
+                if (ServiceUtil.isError(createOrderDataResult)) {
+                    Debug.logError("Problem occurred while executing service createOrderData " + ServiceUtil.getErrorMessage(createOrderDataResult), MODULE);
+                }
+
+            }
+
+        } catch (GenericServiceException | IOException e) {
+            Debug.logError(e, "Problem occurred when reading files.", MODULE);
+            return ServiceUtil.returnError(e.getMessage());
+        }
+        return ServiceUtil.returnSuccess();
+    }
+
+```    
+## Create a service to create a customer : 
+### Service Definition :
+```XML  
+    <service name="createPartyData" engine="java"
+             location="co.hotwax.n2n.N2NServices" invoke="createPartyData" auth="true">
+        <description>Create a Party from Json Data</description>
+        <attribute name="jsonData" mode="IN" type="String" optional="false" />
+        <attribute name="partyId" mode="OUT" type="String" optional="false" />
+    </service>
+```  
+### Service Implementation : 
+```JAVA  
+    public static Map<String, Object> createSupplier(DispatchContext ctx, Map<String, ? extends Object> context) {
+               Delegator delegator = ctx.getDelegator();
+        LocalDispatcher dispatcher = ctx.getDispatcher();
+        GenericValue userLogin = (GenericValue) context.get("userLogin");
+        String jsonData = (String) context.get("jsonData");
+
+        Debug.logInfo("Started processing Sisu jsonData: " + jsonData, MODULE);
+
+        Map<String, Object> result = ServiceUtil.returnSuccess();
+
+        try {
+            JSON jsonObject = JSON.from(jsonData);
+            Converter<JSON, Map> converter = Converters.getConverter(JSON.class, Map.class);
+            Map<String, Object> createPartyMap = converter.convert(jsonObject);
+            Map<String, Object> summaryResult = dispatcher.runSync("createPerson", UtilMisc.<String, Object>toMap("description",
+                    createPartyMap.get("description"), "firstName", createPartyMap.get("firstName"), "lastName", createPartyMap.get("lastName"), "userLogin", userLogin, "comments",
+                    createPartyMap.get("comments")));
+
+            if (ServiceUtil.isError(summaryResult)) {
+                Debug.logError(ServiceUtil.getErrorMessage(summaryResult) + " - " + summaryResult, MODULE);
+                return ServiceUtil.returnError("Problem occurred while calling createPerson service");
+            }
+            String partyId = (String) summaryResult.get("partyId");
+            Map<String, Object> partyRole = UtilMisc.toMap("partyId", partyId, "roleTypeId", "CUSTOMER",
+                    "userLogin", userLogin);
+            dispatcher.runSync("createPartyRole", partyRole);
+
+            if (ServiceUtil.isError(partyRole)) {
+                return ServiceUtil.returnError(ServiceUtil.getErrorMessage(partyRole));
+            }
+
+                Map<String, Object> postalAdd = new HashMap<>();
+                postalAdd.put("toName", firstName);
+                postalAdd.put("address1", address1);
+                postalAdd.put("address2", address2);
+                postalAdd.put("city", city);
+                postalAdd.put("countryGeoId", country);
+                postalAdd.put("postalCode", postalCode);
+                postalAdd.put("userLogin", userLogin);
+                postalAdd.put("fromDate", UtilDateTime.nowTimestamp());
+
+                Map<String, Object> partyPostalAddressResult = dispatcher.runSync("createPartyPostalAddress", postalAdd);
+                String postalContactId = (String) partyPostalAddressResult.get("contactMechId");
+
+                postalAdd.clear();
+                postalAdd.put("userLogin", userLogin);
+                postalAdd.put("contactMechId", postalContactId);
+                postalAdd.put("partyId", partyId);
+                postalAdd.put("contactMechPurposeTypeId", "PRIMARY_LOCATION");
+                Map<String, Object> partyContactMechPurpose = dispatcher.runSync("createPartyContactMechPurpose", postalAdd);
+
+            } catch (GenericServiceException e) {
+                e.printStackTrace();
+            }
+        }
+        return ServiceUtil.returnSuccess();
+    }   
+``` 
+
