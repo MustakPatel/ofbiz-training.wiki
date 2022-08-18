@@ -310,7 +310,7 @@ Create SystemProperty data to download the directory (We will fetch JSON file fr
 ### Service Definition :
 ```XML  
     <service name="createPartyData" engine="java"
-             location="co.hotwax.n2n.N2NServices" invoke="createPartyData" auth="true">
+             location="location="co.hotwax.training.JSONServices" invoke="createPartyData" auth="true">
         <description>Create a Party from Json Data</description>
         <attribute name="jsonData" mode="IN" type="String" optional="false" />
         <attribute name="partyId" mode="OUT" type="String" optional="false" />
@@ -318,7 +318,7 @@ Create SystemProperty data to download the directory (We will fetch JSON file fr
 ```  
 ### Service Implementation : 
 ```JAVA  
-    public static Map<String, Object> createSupplier(DispatchContext ctx, Map<String, ? extends Object> context) {
+    public static Map<String, Object> createPartyData(DispatchContext ctx, Map<String, ? extends Object> context) {
                Delegator delegator = ctx.getDelegator();
         LocalDispatcher dispatcher = ctx.getDispatcher();
         GenericValue userLogin = (GenericValue) context.get("userLogin");
