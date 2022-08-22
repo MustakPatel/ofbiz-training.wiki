@@ -256,7 +256,7 @@ Create SystemProperty data to download the directory (We will fetch JSON file fr
 ### Service Definition :
 ```XML  
     <service name="processJsonFiles" engine="java"
-             location="co.hotwax.training.JSONServices" invoke="processSisuJsonFiles" auth="true" semaphore="wait">
+             location="co.hotwax.training.JSONServices" invoke="processJsonFiles" auth="true" semaphore="wait">
         <description>Process Json Files</description>
     </service>  
 ```  
