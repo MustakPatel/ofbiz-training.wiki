@@ -250,7 +250,8 @@ INSERT INTO PARTY_CONTACT_MECH_PURPOSE (PARTY_ID, CONTACT_MECH_ID, CONTACT_MECH_
 ### by using ofbiz framework
 Create SystemProperty data to download the directory (We will fetch JSON file from this location)  
 ```XML
-    <SystemProperty systemResourceId="TEMP_CONFIG" systemPropertyId="json.download.dir"  systemPropertyValue="runtime/ftp/sisu/json/download/"/>
+        <SystemProperty systemResourceId="TEMP_CONFIG" systemPropertyId="json.download.dir"  systemPropertyValue="runtime/ftp/json/download/"/>
+
 ```  
 ## Create a service to process JSON files : 
 ### Service Definition :
