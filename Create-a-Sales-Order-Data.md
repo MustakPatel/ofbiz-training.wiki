@@ -70,23 +70,22 @@ First of all, we are creating JSON data for our own understanding. and then we w
     "orderId":"WSCO1",
     "orderItemSeqId":"00001",
     "orderItemTypeId":"PRODUCT_ORDER_ITEM",
-    "productId":"BASIC_TEE_BLUE_L",
-    "prodCatelogId":"MSCatalog",
-    "quantity":"5000.000",
+    "productId":"GZ-2644",
+    "quantity":"2.000000,
     "selectedAmount":"00.000000",
-    "unitPrice":"5000.000",
-    "itemDescription":"Shirt",
+    "unitPrice":"48.000",
+    "itemDescription":"Round Gizmo",
     "statusId":"ITEM_APPROVED",
 },
 {
     "orderId":"WSCO1",
-    "orderItemSeqId":"00002",
-    "orderItemTypeId":"PRODUCT_ORDER_ITEM", 
-    "productId":"BASIC_TEE_RED_XL",
-    "prodCatelogId":"MSCatalog",
-    "quantity":"5000.000",
+    "orderItemSeqId":"00001",
+    "orderItemTypeId":"PRODUCT_ORDER_ITEM",
+    "productId":"WG-1111",
+    "quantity":"2.000000,
     "selectedAmount":"00.000000",
-    "unitPrice":"5000.000", 
+    "unitPrice":"59.990",
+    "itemDescription":"Micro Chrome Widget",
     "statusId":"ITEM_APPROVED",
 }]
 ```
@@ -160,12 +159,13 @@ First of all, we are creating JSON data for our own understanding. and then we w
 #SQL-Queries
 ### SQL for inserting data into orderHeader entity :
 ```SQL
-INSERT INTO ORDER_HEADER(orderId,orderTypeId,salesChannelEnumId,orderDate,priority,entryDate,statusId,currencyUom,originFacilityId,productStoreId,grandTotal) VALUES ('WSCO1','SALES_ORDER','WEB_SALES_CHANNEL','2021-7-20 09:00:00',0,'2021-7-20 09:00:00','ORDER_APPROVED','USD','WebStoreWarehouse',9000,10000.00);
+INSERT INTO ORDER_HEADER(orderId,orderTypeId,shipGroupSeqId,orderDate,priority,entryDate,statusId,currencyUom,originFacilityId,productStoreId,grandTotal) VALUES ('WSCO1','SALES_ORDER','WEB_SALES_CHANNEL','2021-7-20 09:00:00',0,'2021-7-20 09:00:00','ORDER_APPROVED','USD','WebStoreWarehouse',9000,10000.00);
 ```
 ### SQL for inserting data into orderItem entity :
 ```SQL
-INSERT INTO ORDER_ITEM(orderId,orderTypeId,salesChannelEnumId,orderDate,priority,entryDate,statusId,currencyUom,originFacilityId,productStoreId) VALUES ('WSCO1','00001','PRODUCT_ORDER_ITEM','BASIC_TEE_BLUE_L',MSCatalog,'5000.000','00.000000','5000.000','Shirt',ITEM_CREATED);
-INSERT INTO ORDER_ITEM(orderId,orderTypeId,salesChannelEnumId,orderDate,priority,entryDate,statusId,currencyUom,originFacilityId,productStoreId) VALUES ('WSCO1','00002','PRODUCT_ORDER_ITEM','BASIC_TEE_RED_XL',MSCatalog,'5000.000','00.000000','5000.000',Shirt,ITEM_CREATED);
+INSERT INTO ORDER_ITEM(orderId,orderItemTypeId,orderItemSeqId,productId,quantity,selectedAmount,unitPrice,itemDescription,statusId) VALUES ('WSCO1','PRODUCT_ORDER_ITEM','','00001','GZ-2644','2.000000','00.000000','48.000','Round Gizmo',ITEM_APPROVED);
+INSERT INTO ORDER_ITEM(orderId,orderItemTypeId,orderItemSeqId,productId,quantity,selectedAmount,unitPrice,itemDescription,statusId) VALUES ('WSCO1','PRODUCT_ORDER_ITEM','','00001','WG-1111','2.000000','00.000000','59.990','Micro Chrome Widget',ITEM_APPROVED);
+INSERT INTO 
 ```
 ### SQL for inserting data into orderItemShipGroup entity : 
 ```SQL
