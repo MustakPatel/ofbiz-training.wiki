@@ -52,19 +52,18 @@
 ## Person : 
 ```JSON
 [{
-    "partyId": "10010",
-    "Firstname": "Mustak",
-    "LastName": "Patel",
-    "nickname": "Faiz",
-    "gender": "Male",
-    "Birthdate": "25-01-1999"
+    "PARTY_ID": "P10011",
+    "FIRST_NAME": "Mustak",
+    "LAST_NAME": "Patel",
+    "GENDER": "M",
+    "OCCUPATION": "Software Engineer"
 }]
 ```
 ## PartyGroup : 
 ```JSON
 [{
-    "partyId": "10012",
-    "groupName": "Sunrise"
+    "PARTY_ID": "DEMOCOMP",
+    "GROUP_NAME": "Marketing department"
 }]
 ```
 ## PartyRole : 
@@ -80,118 +79,131 @@
 ```
 ## ContactMech : 
 ```JSON
-[{
-    "contactMechId": "10010",
-    "contactMechTypeId": "POSTAL_ADDRESS"
-},
-{
-    "contactMechId": "10001",
-    "contactMechTypeId": "TELECOM_NUMBER"
-},
-{
-    "contactMechId": "10002",
-    "contactMechTypeId": "EMAIL_ADDRESS",
-    "infoString": "palash@example.com"
-},
-{
-    "contactMechId": "10003",
-    "contactMechTypeId": "POSTAL_ADDRESS"
-},
-{
-    "contactMechId": "10004",
-    "contactMechTypeId": "TELECOM_NUMBER"
-},
-{
-    "contactMechId": "10005",
-    "contactMechTypeId": "EMAIL_ADDRESS",
-    "infoString": "sunrise@example.com"
-}]
+[
+    {
+        "CONTACT_MECH_ID": "10002",
+        "CONTACT_MECH_TYPE_ID": "EMAIL_ADDRESS"
+    },
+    {
+        "CONTACT_MECH_ID": "10001",
+        "CONTACT_MECH_TYPE_ID": "TELECOM_NUMBER"
+    },
+    {
+        "CONTACT_MECH_ID": "10012",
+        "CONTACT_MECH_TYPE_ID": "POSTAL_ADDRESS"
+    },
+    {
+        "CONTACT_MECH_ID": "10014",
+        "CONTACT_MECH_TYPE_ID": "POSTAL_ADDRESS"
+    },
+    {
+        "CONTACT_MECH_ID": "COMPANY_PAS",
+        "CONTACT_MECH_TYPE_ID": "POSTAL_ADDRESS"
+    }
+]
 ```
+
+## PostalAddress : 
+```JSON
+[
+    {
+        "CONTACT_MECH_ID": "10012",
+        "TO_NAME": "Mustak Patel (Faiz)",
+        "ADDRESS1": "Khatamba Bhopal ROAD",
+        "ADDRESS2": "Village Pitawla POST Rajoda",
+        "CITY": "Dewas",
+        "POSTAL_CODE": "455001",
+        "COUNTRY_GEO_ID": "IND",
+        "STATE_PROVINCE_GEO_ID": "MP"
+    },
+    {
+        "CONTACT_MECH_ID": "10014",
+        "TO_NAME": "Mustak Patel (Faiz)",
+        "ADDRESS1": "Khatamba Bhopal ROAD",
+        "ADDRESS2": "Village Pitawla POST Rajoda",
+        "CITY": "Dewas",
+        "POSTAL_CODE": "455001",
+        "COUNTRY_GEO_ID": "IND",
+        "STATE_PROVINCE_GEO_ID": "MP"
+    },
+    {
+        "CONTACT_MECH_ID": "COMPANY_PAS",
+        "TO_NAME": "Gebbers Farms",
+        "ADDRESS1": "25985 U.S. 97",
+        "ADDRESS2": "25985 U.S. 97",
+        "CITY": "Brewster",
+        "POSTAL_CODE": "98812",
+        "COUNTRY_GEO_ID": "USA",
+        "STATE_PROVINCE_GEO_ID": "WA"
+    }
+]
+
+```
+
 ## PartyContactMech : 
 ```JSON
-[{
-    "partyId": "10011",
-    "contactMechId": "10000",
-    "fromDate": "2018-03-23 12:34:04.747"
-},
-{
-    "partyId": "10011",
-    "contactMechId": "10001",
-    "fromDate": "2018-03-23 12:34:04.747"
-},
-{
-    "partyId": "10011",
-    "contactMechId": "10002",
-    "fromDate": "2018-03-23 12:34:04.747"
-},
-{
-    "partyId": "10012",
-    "contactMechId": "10003",
-    "fromDate": "2018-03-23 12:34:04.747"
-},
-{
-    "partyId": "10012",
-    "contactMechId": "10004",
-    "fromDate": "2018-03-23 12:34:04.747"
-},
-{
-    "partyId": "10012",
-    "contactMechId": "10005",
-    "fromDate": "2018-03-23 12:34:04.747"
-}]
+[
+    {
+        "PARTY_ID": "P10011",
+        "CONTACT_MECH_ID": "10002",
+        "FROM_DATE": "2022-04-01 08:17:41.000"
+    },
+    {
+        "PARTY_ID": "P10011",
+        "CONTACT_MECH_ID": "10001",
+        "FROM_DATE": "2022-04-01 08:17:41.000"
+    },
+    {
+        "PARTY_ID": "P10011",
+        "CONTACT_MECH_ID": "10012",
+        "FROM_DATE": "2022-04-01 08:17:41.000"
+    },
+    {
+        "PARTY_ID": "P10011",
+        "CONTACT_MECH_ID": "10014",
+        "FROM_DATE": "2022-04-01 08:17:41.000"
+    },
+    {
+        "PARTY_ID": "DEMOCOMP",
+        "CONTACT_MECH_ID": "COMPANY_PAS",
+        "FROM_DATE": "2022-04-01 08:17:41.000"
+    }
+]
 ```
 ## PartyContactMechPurpose : 
 ```JSON
-[{
-    "partyId": "10011",
-    "contactMechId": "10000",
-    "contactMechPurposeTypeId": "PRIMARY_LOCATION",
-    "fromDate": "2018-04-25 12:42:36.304"
-},
-{
-    "partyId": "10011",
-    "contactMechId": "10001",
-    "contactMechPurposeTypeId": "PRIMARY_PHONE",
-    "fromDate": "2018-04-25 12:42:36.304"
-},
-{
-    "partyId": "10011",
-    "contactMechId": "10002",
-    "contactMechPurposeTypeId": "PRIMARY_EMAIL",
-    "fromDate": "2018-04-25 12:42:36.304"
-},
-{
-    "partyId": "10012",
-    "contactMechId": "10003",
-    "contactMechPurposeTypeId": "PRIMARY_LOCATION",
-    "fromDate": "2018-04-25 12:42:36.304"
-},
-{
-    "partyId": "10012",
-    "contactMechId": "10004",
-    "contactMechPurposeTypeId": "PRIMARY_PHONE",
-    "fromDate": "2018-04-25 12:42:36.304"
-},
-{
-    "partyId": "10012",
-    "contactMechId": "10005",
-    "contactMechPurposeTypeId": "PRIMARY_EMAIL",
-    "fromDate": "2018-04-25 12:42:36.304"
-}]
-[{
-  "name": "Faiz Patel",
-  "mobileNo": "7999879035",
-  "gender": "M",
-  "email": "mustakpatel278@gmail.com"
-  "address":[{
-	"streetAddress": " 72 Bhopal road",
-	"area": "Khatamba Marg",
-	"city": "Dewas",
-	"state": "Madhya Pradesh",
-	"country": "India",
-	"postalCode":"455001",
-	}]
-}]
+[
+    {
+        "PARTY_ID": "P10011",
+        "CONTACT_MECH_ID": "10002",
+        "CONTACT_MECH_PURPOSE_TYPE_ID": "PRIMARY_EMAIL",
+        "FROM_DATE": "2022-04-01 08:17:41.000"
+    },
+    {
+        "PARTY_ID": "P10011",
+        "CONTACT_MECH_ID": "10001",
+        "CONTACT_MECH_PURPOSE_TYPE_ID": "PHONE_MOBILE",
+        "FROM_DATE": "2022-04-01 08:17:41.000"
+    },
+    {
+        "PARTY_ID": "P10011",
+        "CONTACT_MECH_ID": "10012",
+        "CONTACT_MECH_PURPOSE_TYPE_ID": "SHIPPING_LOCATION",
+        "FROM_DATE": "2022-04-01 08:17:41.000"
+    },
+    {
+        "PARTY_ID": "P10011",
+        "CONTACT_MECH_ID": "10014",
+        "CONTACT_MECH_PURPOSE_TYPE_ID": "BILLING_LOCATION",
+        "FROM_DATE": "2022-04-01 08:17:41.000"
+    },
+    {
+        "PARTY_ID": "DEMOCOMP",
+        "CONTACT_MECH_ID": "COMPANY_PAS",
+        "CONTACT_MECH_PURPOSE_TYPE_ID": "GENERAL_LOCATION",
+        "FROM_DATE": "2022-04-01 08:17:41.000"
+    }
+]
 ```
 # SQL-QUERIES
 
@@ -246,6 +258,8 @@ INSERT INTO PARTY_CONTACT_MECH_PURPOSE (PARTY_ID, CONTACT_MECH_ID, CONTACT_MECH_
 ### For Company (PARTY_GROUP) : 
 ```SQL
 INSERT INTO PARTY (PARTY_ID, PARTY_TYPE_ID, STATUS_ID) VALUES ('DEMOCOMP', 'PARTY_GROUP', 'PARTY_ENABLED')
+
+INSERT INTO PARTY_GROUP (PARTY_ID, GROUP_NAME) VALUES ('DEMOCOMP', 'Marketing department')
 
 INSERT INTO CONTACT_MECH (CONTACT_MECH_ID, CONTACT_MECH_TYPE_ID) VALUES ('COMPANY_PAS', 'POSTAL_ADDRESS')
 
