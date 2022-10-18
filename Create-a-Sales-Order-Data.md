@@ -166,11 +166,10 @@ INSERT INTO ORDER_HEADER(order_Id,order_Type_Id,order_Date,priority,entry_Date,s
 ```SQL
 INSERT INTO ORDER_ITEM(order_Id,order_Item_Type_Id,order_Item_Seq_Id,product_Id,quantity,unit_Price,item_Description,status_Id) VALUES ('WSCO1','PRODUCT_ORDER_ITEM','00001','GZ-2644',2.00,48.0,'Round Gizmo','ITEM_APPROVED')
 INSERT INTO ORDER_ITEM(order_Id,order_Item_Type_Id,order_Item_Seq_Id,product_Id,quantity,unit_Price,item_Description,status_Id) VALUES ('WSCO1','PRODUCT_ORDER_ITEM','00002','WG-1111',2.00,12.0,'Micro Chrome Widget','ITEM_APPROVED')
-INSERT INTO 
 ```
 ### SQL for inserting data into orderItemShipGroup entity : 
 ```SQL
-INSERT INTO ORDER_ITEM_SHIP_GROUP(orderId,shipGroupSeqId,shipmentMethodTypeId,carrierRoleTypeId,facilityId,contactMechId) VALUES ('WSCO1',00002,'STANDARD','CARRIER','WebStoreWarehouse',10041);
+INSERT INTO ORDER_ITEM_SHIP_GROUP(order_Id,ship_Group_Seq_Id,shipment_Method_Type_Id,carrier_Role_Type_Id,facility_Id,contact_Mech_Id) VALUES ('WSCO1',00002,'STANDARD','CARRIER','WebStoreWarehouse',10041);
 
 ```
 ### SQL for inserting data into orderItemShipGroupAssoc entity : 
