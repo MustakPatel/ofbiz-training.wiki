@@ -126,7 +126,7 @@ First of all, we are creating JSON data for our own understanding. and then we w
 {
     "orderId":"WSCO1",
     "contactMechPurposeTypeId":"BILLING_LOCATION",
-    "contactMechId":"10041"
+    "contactMechId":"10042"
 }]
 ```
 ## OrderRole
