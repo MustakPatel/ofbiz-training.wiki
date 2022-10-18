@@ -76,7 +76,7 @@ First of all, we are creating JSON data for our own understanding. and then we w
     "selectedAmount":"00.000000",
     "unitPrice":"5000.000",
     "itemDescription":"Shirt",
-    "statusId":"ITEM_CREATED",
+    "statusId":"ITEM_APPROVED",
 },
 {
     "orderId":"WSCO1",
@@ -87,7 +87,7 @@ First of all, we are creating JSON data for our own understanding. and then we w
     "quantity":"5000.000",
     "selectedAmount":"00.000000",
     "unitPrice":"5000.000", 
-    "statusId":"ITEM_CREATED",
+    "statusId":"ITEM_APPROVED",
 }]
 ```
 ## OrderItemShipGroup
