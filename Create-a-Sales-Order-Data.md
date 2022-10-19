@@ -8,7 +8,7 @@ First of all, we are creating JSON data for our own understanding. and then we w
 ## sample in one JSON 
 ```JSON
 {
-  "orderId": "50220501439",
+  "orderId": "WSCO1",
   "customerName": "Mustak Patel",
   "contactNo": "7999879035",
   "gender": "M",
@@ -31,18 +31,13 @@ First of all, we are creating JSON data for our own understanding. and then we w
   "orderItems": [
     {
       "itemSeqId": "0001",
-      "productId": "GZ-100",
-      "itemTotal": "400"
+      "productId": "GZ-2644",
+      "itemTotal": "96"
     },
     {
       "itemSeqId": "0002",
-      "productId": "GZ-101",
-      "itemTotal": "400"
-    },
-    {
-      "itemSeqId": "0003",
-      "productId": "GZ-102",
-      "itemTotal": "400"
+      "productId": "WG-1111",
+      "itemTotal": "24"
     }
   ]
 }
