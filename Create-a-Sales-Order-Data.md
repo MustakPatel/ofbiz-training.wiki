@@ -87,29 +87,16 @@ First of all, we are creating JSON data for our own understanding. and then we w
 ```
 ## OrderItemShipGroup
 ```JSON
-[{
-    "orderId":"WSCO1",
-    "shipGroupSeqId":"00002",
-    "shipmentMethodTypeId":"STANDARD",
-    "carrierRoleTypeId":"CARRIER",
-    "facilityId":"WebStoreWarehouse",
-    "contactMechId":"10041"
-}]
-```
-## OrderItemShipGroupAssoc
-```JSON
-[{
-    "orderId":"WSCO1",
-    "orderItemSeqId":"00001",
-    "shipGroupSeqId":"00002",
-    "quantity":"5000.000"
-},
-{
-    "orderId":"WSCO1",
-    "orderItemSeqId":"00002",
-    "shipGroupSeqId":"00002",
-    "quantity":"5000.000"
-}]
+[
+    {
+        "order_Id": "WSCO1",
+        "ship_Group_Seq_Id": "00002",
+        "shipment_Method_Type_Id": "STANDARD",
+        "carrier_Role_Type_Id": "CARRIER",
+        "facility_Id": "WebStoreWarehouse",
+        "contact_Mech_Id": "9010"
+    }
+]
 ```
 ## OrderContactMech
 ```JSON
@@ -164,14 +151,10 @@ INSERT INTO ORDER_ITEM(order_Id,order_Item_Type_Id,order_Item_Seq_Id,product_Id,
 ```
 ### SQL for inserting data into orderItemShipGroup entity : 
 ```SQL
-INSERT INTO ORDER_ITEM_SHIP_GROUP(order_Id,ship_Group_Seq_Id,shipment_Method_Type_Id,carrier_Role_Type_Id,facility_Id,contact_Mech_Id) VALUES ('WSCO1',00002,'STANDARD','CARRIER','WebStoreWarehouse',10041);
+INSERT INTO ORDER_ITEM_SHIP_GROUP(order_Id,ship_Group_Seq_Id,shipment_Method_Type_Id,carrier_Role_Type_Id,facility_Id,contact_Mech_Id) VALUES ('WSCO1','00002','STANDARD','CARRIER','WebStoreWarehouse','9010')
 
 ```
-### SQL for inserting data into orderItemShipGroupAssoc entity : 
-```SQL
-INSERT INTO ORDER_ITEM_SHIP_GROUP_ASSOC(orderId,orderItemSeqId,shipGroupSeqId,quantity) VALUES ('WSCO1',00001,00002,5000.000);
-INSERT INTO ORDER_ITEM_SHIP_GROUP_ASSOC(orderId,orderItemSeqId,shipGroupSeqId,quantity) VALUES ('WSCO1',00002,00002,5000.000);
-```
+
 ### SQL for inserting data into orderContactMech entity : 
 ```SQL
 INSERT INTO ORDER_ITEM_SHIP_GROUP_ASSOC(orderId,orderItemSeqId,shipGroupSeqId,quantity) VALUES ('WSCO1',00001,00002,5000.000);
@@ -179,9 +162,9 @@ INSERT INTO ORDER_ITEM_SHIP_GROUP_ASSOC(orderId,orderItemSeqId,shipGroupSeqId,qu
 ```
 ### SQL for inserting data into orderRole entity : 
 ```SQL
-INSERT INTO ORDER_ROLE(orderId,partyId,roleTypeId) VALUES ('WSCO1','Company','BILL_FROM_VENDOR');
-INSERT INTO ORDER_ROLE(orderId,partyId,roleTypeId) VALUES ('WSCO1','DEMO','BILL_TO_CUSTOMER');
-INSERT INTO ORDER_ROLE(orderId,partyId,roleTypeId) VALUES ('WSCO1','DEMO','SHIP_TO_CUSTOMER');
-INSERT INTO ORDER_ROLE(orderId,partyId,roleTypeId) VALUES ('WSCO1','DEMO','END_USER_CUSTOMER');
-INSERT INTO ORDER_ROLE(orderId,partyId,roleTypeId) VALUES ('WSCO1','DEMO','PLACING_CUSTOMER');
+INSERT INTO ORDER_ROLE(order_Id,party_Id,role_Type_Id) VALUES ('WSCO1','DEMOCOMP','BILL_FROM_VENDOR')
+INSERT INTO ORDER_ROLE(order_Id,party_Id,role_Type_Id) VALUES ('WSCO1','P10011','BILL_TO_CUSTOMER')
+INSERT INTO ORDER_ROLE(order_Id,party_Id,role_Type_Id) VALUES ('WSCO1','P10011','SHIP_TO_CUSTOMER')
+INSERT INTO ORDER_ROLE(order_Id,party_Id,role_Type_Id) VALUES ('WSCO1','P10011','END_USER_CUSTOMER')
+INSERT INTO ORDER_ROLE(order_Id,party_Id,role_Type_Id) VALUES ('WSCO1','P10011','PLACING_CUSTOMER')
 ```
