@@ -20,6 +20,49 @@ Similarly, in an [HTML](https://www.theserverside.com/definition/HTML-Hypertext-
 
 In [object-oriented programming](https://www.techtarget.com/searchapparchitecture/definition/object-oriented-programming-OOP), attributes are defined for [classes](https://www.techtarget.com/whatis/definition/class) and [objects](https://www.techtarget.com/searchapparchitecture/definition/object). It's a data [element](https://www.techtarget.com/whatis/definition/element) that represents the quality or state of the class or object.
 
+### What is an attribute in a database management system?
+
+An entity in a DBMS may contain any number of attributes. If a row in the database contains invoice entries, attributes for these entries could include invoice number, date created, data paid and value. If the row contains student details, attributes could include name, date of birth or age, gender, address, roll number and phone number.
+
+
+### DBMS components
+Attributes in a database management system describe the characteristics or properties of a component or entity, such as a database table or a field, while an entity can contain any number of attributes.
+There are different types of attributes in a DBMS. These include:
+
+### Simple attributes
+Simple attributes are independent and can't be classified further or subdivided into other components. They are also known atomic attributes.
+
+An example of a simple attribute is the age of a person.
+
+### Composite attributes
+Composite attributes can be subdivided into different components or subparts. One or more simple attributes form composite attributes.
+
+A common example of a composite attribute is the address of a person, which can be composed of their street name, city name, ZIP code and country.
+
+### Single-valued attributes
+Single-valued attributes contain a single value for each entity instance. These values remain constant and can't be subdivided into other attributes.
+
+Date of birth, age and gender are all examples of single-valued attributes.
+
+### Multivalued attributes
+Unlike single-valued attributes, multivalued attributes can store more than one value at a time from a set of possible values.
+
+Email address and phone number are two examples, since a person can have more than one email address and phone number.
+
+### Derived attributes
+Derived attributes draw their values from other attributes. One example is the age attribute that's derived from the date of birth attribute.
+
+### Key attributes
+Key attributes can uniquely identify an entity from a set. These attributes always have non-repeating values. An example is a person's social security number, which is unique to an individual.
+
+### Complex attributes
+Complex attributes are formed by combining multivalued and composite attributes. They usually have many subsections and are rarely used in DBMS.
+
+For example, an attribute called "addr_emph" represents a person's physical address, email address and phone number. The address is a composite attribute, while the phone number and email address are multivalued attributes. Combining them creates the complex attribute.
+
+### Stored attributes
+Stored attributes have fixed values for an entity. They also help to set derived attributes. For example, age is a derived attribute of date of birth, while date of birth is a stored attribute of age.
+
 ## Enumeration  
 An enumeration defines a common type for a group of related values and enables you to work with those values in a type-safe. It is mainly used to assign names to integral constants.
 
