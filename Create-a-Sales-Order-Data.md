@@ -157,8 +157,8 @@ INSERT INTO ORDER_ITEM_SHIP_GROUP(order_Id,ship_Group_Seq_Id,shipment_Method_Typ
 
 ### SQL for inserting data into orderContactMech entity : 
 ```SQL
-INSERT INTO ORDER_ITEM_SHIP_GROUP_ASSOC(orderId,orderItemSeqId,shipGroupSeqId,quantity) VALUES ('WSCO1',00001,00002,5000.000);
-INSERT INTO ORDER_ITEM_SHIP_GROUP_ASSOC(orderId,orderItemSeqId,shipGroupSeqId,quantity) VALUES ('WSCO1',00002,00002,5000.000);
+INSERT INTO ORDER_CONTACT_MECH(order_Id,contact_Mech_Purpose_Type_Id,contact_Mech_Id) VALUES ('WSCO1','ORDER_EMAIL','10002')
+INSERT INTO ORDER_CONTACT_MECH(order_Id,contact_Mech_Purpose_Type_Id,contact_Mech_Id) VALUES ('WSCO1','SHIPPING_LOCATION','10012')
 ```
 ### SQL for inserting data into orderRole entity : 
 ```SQL
